@@ -1,0 +1,22 @@
+<article class="food-card">
+    <a class="food-image" href="{% url 'menu' %}?category={{ item.category.slug }}">
+        {% if item.image_url %}
+            <img src="{{ item.image_url }}" alt="{{ item.name }}">
+        {% else %}
+            <div class="image-placeholder">🍽</div>
+        {% endif %}
+    </a>
+    <div class="food-card-body">
+        <div class="food-category">{{ item.category.name }}</div>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description|truncatewords:10 }}</p>
+        <div class="food-card-footer">
+            <strong>₹{{ item.price|floatformat:2 }}</strong>
+            <form method="post" action="{% url 'add_to_cart' item.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button class="add-button" type="submit" aria-label="Add {{ item.name }} to cart">+</button>
+            </form>
+        </div>
+    </div>
+</article>

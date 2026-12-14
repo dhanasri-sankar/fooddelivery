@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block title %}Checkout — Crave{% endblock %}
+{% block content %}
+<section class="checkout-section section">
+    <div class="section-heading"><div><span class="eyebrow">Delivery details</span><h1>Checkout</h1></div></div>
+    <div class="checkout-layout">
+        <form class="checkout-form" method="post">
+            {% csrf_token %}
+            <h2>Where should we deliver?</h2>
+            <label>Full name<input type="text" name="customer_name" value="{{ user.get_full_name }}" required></label>
+            <label>Phone number<input type="tel" name="phone" required></label>
+            <label>Delivery address<textarea name="address" rows="4" required></textarea></label>
+            <label>Payment method</label>
+            <div class="payment-card"><span>💵</span><div><strong>Cash on delivery</strong><small>Pay when your food arrives</small></div><b>✓</b></div>
+            <button class="button button-primary button-full" type="submit">Place order · ₹{{ total|floatformat:2 }}</button>
+        </form>
+        <aside class="order-summary">
+            <h2>Order summary</h2>
+            <div><span>Subtotal</span><strong>₹{{ subtotal|floatformat:2 }}</strong></div>
+            <div><span>Delivery</span><strong>₹{{ delivery_fee|floatformat:2 }}</strong></div>
+            <hr><div class="summary-total"><span>Total</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+            <div class="delivery-estimate"><span>Estimated arrival</span><strong>30–45 minutes</strong></div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

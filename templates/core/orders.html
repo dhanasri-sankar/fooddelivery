@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+{% block title %}My orders — Crave{% endblock %}
+{% block content %}
+<section class="orders-section section">
+    <div class="section-heading"><div><span class="eyebrow">Order history</span><h1>My orders</h1></div></div>
+    {% if orders %}
+        <div class="orders-list">
+            {% for order in orders %}
+                <a class="order-row" href="{% url 'order_detail' order.id %}">
+                    <div><span>Order</span><strong>#{{ order.id }}</strong></div>
+                    <div><span>Date</span><strong>{{ order.created_at|date:"M d, Y" }}</strong></div>
+                    <div><span>Status</span><strong class="status status-{{ order.status }}">{{ order.get_status_display }}</strong></div>
+                    <div><span>Total</span><strong>₹{{ order.total|floatformat:2 }}</strong></div>
+                    <b>→</b>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state"><h2>No orders yet</h2><p>Your delicious deliveries will appear here.</p><a class="button button-primary" href="{% url 'menu' %}">Browse menu</a></div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Crave{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}" aria-label="Crave home">
+            <span class="brand-mark">C</span>
+            <span>crave</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'menu' %}">Menu</a>
+            {% if user.is_authenticated %}<a href="{% url 'orders' %}">My Orders</a>{% endif %}
+        </nav>
+        <div class="header-actions">
+            <a class="cart-link" href="{% url 'cart' %}" aria-label="Shopping cart">
+                <span class="cart-icon">🛍</span>
+                {% if request.session.cart %}
+                    <span class="cart-count">{{ request.session.cart|length }}</span>
+                {% endif %}
+            </a>
+            {% if user.is_authenticated %}
+                <a class="button button-small button-dark" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a class="button button-small button-dark" href="{% url 'login' %}">Sign in</a>
+            {% endif %}
+        </div>
+    </header>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark">C</span><span>crave</span></a>
+        <p>Good food, delivered fast.</p>
+        <p class="copyright">&copy; {% now "Y" %} Crave</p>
+    </footer>
+</body>
+</html>

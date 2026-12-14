@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% block title %}{% if mode == 'login' %}Sign in{% else %}Create account{% endif %} — Crave{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <span class="eyebrow">{% if mode == 'login' %}Welcome back{% else %}Join Crave{% endif %}</span>
+        <h1>{% if mode == 'login' %}Sign in{% else %}Create account{% endif %}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button button-primary button-full" type="submit">{% if mode == 'login' %}Sign in{% else %}Create account{% endif %}</button>
+        </form>
+        {% if mode == 'login' %}
+            <p class="auth-switch">New here? <a href="{% url 'register' %}">Create an account</a></p>
+        {% else %}
+            <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

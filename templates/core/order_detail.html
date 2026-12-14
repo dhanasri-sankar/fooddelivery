@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% block title %}Order #{{ order.id }} — Crave{% endblock %}
+{% block content %}
+<section class="order-detail-section section">
+    <div class="section-heading"><div><span class="eyebrow">Thank you</span><h1>Order #{{ order.id }}</h1></div></div>
+    <div class="tracking-card">
+        <span class="tracking-status">{{ order.get_status_display }}</span>
+        <div class="eta">
+            <span>Estimated delivery</span>
+            <strong>{{ order.delivery_estimate }}</strong>
+        </div>
+        <div class="progress-track">
+            <div class="progress-step active"><span>✓</span><strong>Placed</strong></div>
+            <div class="progress-step {% if order.status != 'placed' %}active{% endif %}"><span>✓</span><strong>Preparing</strong></div>
+            <div class="progress-step {% if order.status == 'on_the_way' or order.status == 'delivered' %}active{% endif %}"><span>✓</span><strong>On the way</strong></div>
+            <div class="progress-step {% if order.status == 'delivered' %}active{% endif %}"><span>✓</span><strong>Delivered</strong></div>
+        </div>
+    </div>
+    <div class="checkout-layout order-detail-layout">
+        <div class="order-items-card">
+            <h2>Items</h2>
+            {% for line in order.items.all %}
+                <div class="order-item-line"><div><strong>{{ line.quantity }} × {{ line.food.name }}</strong><span>₹{{ line.price|floatformat:2 }} each</span></div><strong>₹{{ line.price|floatformat:2 }}</strong></div>
+            {% endfor %}
+        </div>
+        <aside class="order-summary">
+            <h2>Delivery</h2>
+            <p><strong>{{ order.customer_name }}</strong><br>{{ order.address }}<br>{{ order.phone }}</p>
+            <hr><div class="summary-total"><span>Total</span><strong>₹{{ order.total|floatformat:2 }}</strong></div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

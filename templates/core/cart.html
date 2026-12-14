@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+{% block title %}Your cart — Crave{% endblock %}
+{% block content %}
+<section class="cart-section section">
+    <div class="section-heading"><div><span class="eyebrow">Almost there</span><h1>Your cart</h1></div></div>
+    {% if cart_items %}
+        <div class="cart-layout">
+            <div class="cart-items">
+                {% for line in cart_items %}
+                    <article class="cart-item">
+                        {% if line.item.image_url %}<img src="{{ line.item.image_url }}" alt="{{ line.item.name }}">{% else %}<div class="cart-placeholder">🍽</div>{% endif %}
+                        <div class="cart-item-info"><span>{{ line.item.category.name }}</span><h3>{{ line.item.name }}</h3><strong>₹{{ line.item.price|floatformat:2 }}</strong></div>
+                        <form class="quantity-form" method="post" action="{% url 'update_cart' line.item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" name="quantity" value="{{ line.quantity|add:'-1' }}">−</button>
+                            <span>{{ line.quantity }}</span>
+                            <button type="submit" name="quantity" value="{{ line.quantity|add:'1' }}">+</button>
+                        </form>
+                        <strong class="line-total">₹{{ line.line_total|floatformat:2 }}</strong>
+                        <form method="post" action="{% url 'remove_from_cart' line.item.id %}">
+                            {% csrf_token %}<button class="remove-button" type="submit" aria-label="Remove {{ line.item.name }}">×</button>
+                        </form>
+                    </article>
+                {% endfor %}
+            </div>
+            <aside class="order-summary">
+                <h2>Order summary</h2>
+                <div><span>Subtotal</span><strong>₹{{ subtotal|floatformat:2 }}</strong></div>
+                <div><span>Delivery</span><strong>₹{{ delivery_fee|floatformat:2 }}</strong></div>
+                <hr>
+                <div class="summary-total"><span>Total</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+                <a class="button button-primary button-full" href="{% url 'checkout' %}">Proceed to checkout</a>
+            </aside>
+        </div>
+    {% else %}
+        <div class="empty-state"><span>🛍</span><h2>Your cart is empty</h2><p>Add something delicious to get started.</p><a class="button button-primary" href="{% url 'menu' %}">Browse menu</a></div>
+    {% endif %}
+</section>
+{% endblock %}

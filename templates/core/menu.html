@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% block title %}Menu — Crave{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <span class="eyebrow">Made fresh daily</span>
+    <h1>Our menu</h1>
+</section>
+<section class="menu-section section">
+    <div class="filter-row">
+        <a class="filter-pill {% if not selected_category %}active{% endif %}" href="{% url 'menu' %}">All</a>
+        {% for category in categories %}
+            <a class="filter-pill {% if selected_category == category.slug %}active{% endif %}" href="{% url 'menu' %}?category={{ category.slug }}">{{ category.name }}</a>
+        {% endfor %}
+    </div>
+    <div class="food-grid menu-grid">
+        {% for item in items %}
+            {% include 'core/food_card.html' with item=item %}
+        {% empty %}
+            <div class="empty-state"><p>No dishes are available in this category yet.</p></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
